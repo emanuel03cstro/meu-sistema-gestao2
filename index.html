@@ -1107,7 +1107,7 @@ const sbIcon = n => `<svg class="sb-ic" viewBox="0 0 24 24" fill="none" stroke="
 // REMOVIDO ALMOXARIFADO DO MENU LATERAL (item 3 corrigido)
 const SB_MENU = [
   { title: 'Principal', items: [['fila', 'Fila de Triagem', 'inbox'], ['todos', 'Todos os Pedidos', 'layers']] },
-  { title: 'Gestão', items: [['usuarios', 'Usuários', 'users'], ['projetos', 'Projetos / OS', 'folder']] },
+  { title: 'Gestão', items: [['projetos', 'Projetos / OS', 'folder']] },
   { title: 'Relatórios e Indicadores', group: true, items: [['graficos', 'Gráficos', 'pie'], ['resumo', 'Resumo por Solicitante', 'usercheck'], ['relatorio', 'Relatório Excel', 'sheet']] },
   { title: 'Visualização', items: [['solicitante', 'Ver como Solicitante', 'user'], ['operador', 'Ver como Operador', 'wrench']] }
 ];
@@ -1118,7 +1118,6 @@ const sbLink = ([t, label, ic]) => {
 const PAGE_INFO = {
   fila: ['Fila de Triagem', 'Pedidos novos aguardando você definir o roteiro de máquinas.'],
   todos: ['Todos os Pedidos', 'Acompanhe, filtre e edite todos os pedidos do sistema.'],
-  usuarios: ['Usuários', 'Aprove contas novas e defina o perfil e as máquinas de cada pessoa.'],
   projetos: ['Projetos / OS', 'Gerencie as ordens de serviço e projetos disponíveis.'],
   graficos: ['Gráficos', 'Indicadores da produção em gráficos.'],
   resumo: ['Resumo por Solicitante', 'Pedidos, arquivos e fotos de cada solicitante.']
@@ -1149,7 +1148,6 @@ function renderAdmin(){
   const views = { 
     fila: renderAdminFila, 
     todos: renderAdminTodos, 
-    usuarios: renderAdminUsuarios, 
     projetos: () => location.assign('gestao_ed.html#projetos-os'),
     graficos: renderAdminGraficos, 
     resumo: renderAdminResumo, 
