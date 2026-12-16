@@ -894,6 +894,7 @@ $('user-name').textContent = currentUser.name;
 $('role-badge').textContent = 'Administrador · Acesso público';
 $('bell-btn').classList.remove('hidden');
 startBell();
+routeToDashboard();
 
 function routeToDashboard(){
   if(currentUser.role === 'solicitante') renderSolicitante();
