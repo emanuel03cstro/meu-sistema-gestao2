@@ -341,33 +341,17 @@
 <!-- Importação do Supabase JS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const SUPABASE_URL = "https://jdvnlsogaywahiarxmhn.supabase.co";
-  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impkdm5sc29nYXl3YWhpYXJ4bWhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1NzIyNzYsImV4cCI6MjEwNjE0ODI3Nn0.NvgD5K86FJ0DF8KedcEVJ0Fpm9oG5kqd-Ki_Va7YJ5Q";
+  const SUPABASE_URL = "https://vvyxxsqxbigseytzvwez.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_aYE_6EJvTQunA8l3hmiHQQ_oNB1Ngcy";
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   let ferramentas = [];
   let movimentacoes = JSON.parse(localStorage.getItem('cima_movimentacoes')) || [];
   let usuarioAtual = null;
 
-  // Verificar autenticação e perfil ao carregar a página
-  async function verificarPermissoes() {
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) {
-      window.location.href = 'index.html'; // Se não estiver logado, manda pra tela de login
-      return;
-    }
-
-    const { data: profile } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
-    if (profile) {
-      usuarioAtual = profile;
-      
-      // Se NÃO for admin, esconde os botões de ação e edição
-      if (profile.role !== 'admin') {
-        esconderBotoesAdmin();
-      }
-    }
-    carregarEstoque();
-  }
+  // Acesso público para ambiente de estudo, sem login ou perfis.
+  usuarioAtual = { id: 'public-session', name: 'Acesso público', role: 'admin' };
+  function verificarPermissoes(){ carregarEstoque(); }
 
   function esconderBotoesAdmin() {
     // Esconde o botão de registrar movimentação
